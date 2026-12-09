@@ -45,32 +45,15 @@ Optional:
     - tags
     - tags_all
     - vpc_security_group_ids
+    - timeouts (block):
+        - create (optional)
+        - delete (optional)
+        - update (optional)
 EOT
 
   type = map(object({
     cluster_identifier                   = string
     node_type                            = string
-    master_password                      = optional(string)
-    master_password_secret_kms_key_id    = optional(string)
-    master_password_wo                   = optional(string)
-    master_password_wo_version           = optional(number)
-    master_username                      = optional(string)
-    multi_az                             = optional(bool)
-    number_of_nodes                      = optional(number)
-    owner_account                        = optional(string)
-    port                                 = optional(number)
-    preferred_maintenance_window         = optional(string)
-    publicly_accessible                  = optional(bool)
-    region                               = optional(string)
-    skip_final_snapshot                  = optional(bool)
-    snapshot_arn                         = optional(string)
-    snapshot_cluster_identifier          = optional(string)
-    snapshot_identifier                  = optional(string)
-    tags                                 = optional(map(string))
-    manual_snapshot_retention_period     = optional(number)
-    manage_master_password               = optional(bool)
-    maintenance_track_name               = optional(string)
-    kms_key_id                           = optional(string)
     allow_version_upgrade                = optional(bool)
     apply_immediately                    = optional(bool)
     aqua_configuration_status            = optional(string)
@@ -88,8 +71,34 @@ EOT
     enhanced_vpc_routing                 = optional(bool)
     final_snapshot_identifier            = optional(string)
     iam_roles                            = optional(set(string))
+    kms_key_id                           = optional(string)
+    maintenance_track_name               = optional(string)
+    manage_master_password               = optional(bool)
+    manual_snapshot_retention_period     = optional(number)
+    master_password                      = optional(string)
+    master_password_secret_kms_key_id    = optional(string)
+    master_password_wo                   = optional(string)
+    master_password_wo_version           = optional(number)
+    master_username                      = optional(string)
+    multi_az                             = optional(bool)
+    number_of_nodes                      = optional(number)
+    owner_account                        = optional(string)
+    port                                 = optional(number)
+    preferred_maintenance_window         = optional(string)
+    publicly_accessible                  = optional(bool)
+    region                               = optional(string)
+    skip_final_snapshot                  = optional(bool)
+    snapshot_arn                         = optional(string)
+    snapshot_cluster_identifier          = optional(string)
+    snapshot_identifier                  = optional(string)
+    tags                                 = optional(map(string))
     tags_all                             = optional(map(string))
     vpc_security_group_ids               = optional(set(string))
+    timeouts = optional(object({
+      create = optional(string)
+      delete = optional(string)
+      update = optional(string)
+    }))
   }))
   validation {
     condition = alltrue([

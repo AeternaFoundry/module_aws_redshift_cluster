@@ -3,27 +3,6 @@ resource "aws_redshift_cluster" "redshift_clusters" {
 
   cluster_identifier                   = each.value.cluster_identifier
   node_type                            = each.value.node_type
-  master_password                      = each.value.master_password
-  master_password_secret_kms_key_id    = each.value.master_password_secret_kms_key_id
-  master_password_wo                   = each.value.master_password_wo
-  master_password_wo_version           = each.value.master_password_wo_version
-  master_username                      = each.value.master_username
-  multi_az                             = each.value.multi_az
-  number_of_nodes                      = each.value.number_of_nodes
-  owner_account                        = each.value.owner_account
-  port                                 = each.value.port
-  preferred_maintenance_window         = each.value.preferred_maintenance_window
-  publicly_accessible                  = each.value.publicly_accessible
-  region                               = each.value.region
-  skip_final_snapshot                  = each.value.skip_final_snapshot
-  snapshot_arn                         = each.value.snapshot_arn
-  snapshot_cluster_identifier          = each.value.snapshot_cluster_identifier
-  snapshot_identifier                  = each.value.snapshot_identifier
-  tags                                 = each.value.tags
-  manual_snapshot_retention_period     = each.value.manual_snapshot_retention_period
-  manage_master_password               = each.value.manage_master_password
-  maintenance_track_name               = each.value.maintenance_track_name
-  kms_key_id                           = each.value.kms_key_id
   allow_version_upgrade                = each.value.allow_version_upgrade
   apply_immediately                    = each.value.apply_immediately
   aqua_configuration_status            = each.value.aqua_configuration_status
@@ -41,7 +20,37 @@ resource "aws_redshift_cluster" "redshift_clusters" {
   enhanced_vpc_routing                 = each.value.enhanced_vpc_routing
   final_snapshot_identifier            = each.value.final_snapshot_identifier
   iam_roles                            = each.value.iam_roles
+  kms_key_id                           = each.value.kms_key_id
+  maintenance_track_name               = each.value.maintenance_track_name
+  manage_master_password               = each.value.manage_master_password
+  manual_snapshot_retention_period     = each.value.manual_snapshot_retention_period
+  master_password                      = each.value.master_password
+  master_password_secret_kms_key_id    = each.value.master_password_secret_kms_key_id
+  master_password_wo                   = each.value.master_password_wo
+  master_password_wo_version           = each.value.master_password_wo_version
+  master_username                      = each.value.master_username
+  multi_az                             = each.value.multi_az
+  number_of_nodes                      = each.value.number_of_nodes
+  owner_account                        = each.value.owner_account
+  port                                 = each.value.port
+  preferred_maintenance_window         = each.value.preferred_maintenance_window
+  publicly_accessible                  = each.value.publicly_accessible
+  region                               = each.value.region
+  skip_final_snapshot                  = each.value.skip_final_snapshot
+  snapshot_arn                         = each.value.snapshot_arn
+  snapshot_cluster_identifier          = each.value.snapshot_cluster_identifier
+  snapshot_identifier                  = each.value.snapshot_identifier
+  tags                                 = each.value.tags
   tags_all                             = each.value.tags_all
   vpc_security_group_ids               = each.value.vpc_security_group_ids
+
+  dynamic "timeouts" {
+    for_each = each.value.timeouts != null ? [each.value.timeouts] : []
+    content {
+      create = timeouts.value.create
+      delete = timeouts.value.delete
+      update = timeouts.value.update
+    }
+  }
 }
 
